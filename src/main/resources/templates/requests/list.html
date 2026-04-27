@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Blood Requests</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; }
+        .navbar { background: #c0392b; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar h1 { color: white; font-size: 20px; }
+        .navbar a { color: white; text-decoration: none; margin-left: 20px; }
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .header h2 { color: #c0392b; }
+        .btn { background: #c0392b; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; }
+        .btn-sm { color: white; padding: 5px 10px; border-radius: 4px; text-decoration: none; font-size: 12px; margin-right: 3px; }
+        .approve { background: #27ae60; }
+        .reject { background: #7f0000; }
+        .delete { background: #555; }
+        table { width: 100%; background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-collapse: collapse; }
+        th { background: #c0392b; color: white; padding: 12px 15px; text-align: left; }
+        td { padding: 12px 15px; border-bottom: 1px solid #eee; }
+        .PENDING { color: orange; font-weight: bold; }
+        .APPROVED { color: green; font-weight: bold; }
+        .REJECTED { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>🩸 Blood Bank Management System</h1>
+        <div>
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/requests}">Requests</a>
+            <a th:href="@{/logout}">Logout</a>
+        </div>
+    </div>
+    <div class="container">
+        <div class="header">
+            <h2>📋 Blood Requests</h2>
+            <a th:href="@{/requests/add}" class="btn">+ New Request</a>
+        </div>
+        <table>
+            <tr>
+                <th>Hospital</th><th>Patient</th><th>Blood Group</th><th>Units</th><th>Date</th><th>Status</th><th>Actions</th>
+            </tr>
+            <tr th:each="req : ${requests}">
+                <td th:text="${req.hospitalName}"></td>
+                <td th:text="${req.patientName}"></td>
+                <td th:text="${req.bloodGroup}"></td>
+                <td th:text="${req.unitsRequired}"></td>
+                <td th:text="${req.requestDate}"></td>
+                <td><span th:text="${req.status}" th:class="${req.status}"></span></td>
+                <td>
+                    <a th:href="@{/requests/approve/{id}(id=${req.id})}" class="btn-sm approve">Approve</a>
+                    <a th:href="@{/requests/reject/{id}(id=${req.id})}" class="btn-sm reject">Reject</a>
+                    <a th:href="@{/requests/delete/{id}(id=${req.id})}" class="btn-sm delete" onclick="return confirm('Delete?')">Delete</a>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

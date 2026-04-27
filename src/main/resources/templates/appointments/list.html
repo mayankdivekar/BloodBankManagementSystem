@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Appointments</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; }
+        .navbar { background: #c0392b; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar h1 { color: white; font-size: 20px; }
+        .navbar a { color: white; text-decoration: none; margin-left: 20px; }
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .header h2 { color: #c0392b; }
+        .btn { background: #c0392b; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; }
+        .btn-sm { color: white; padding: 5px 10px; border-radius: 4px; text-decoration: none; font-size: 12px; margin-right: 3px; }
+        .confirm { background: #27ae60; }
+        .cancel { background: #7f0000; }
+        .delete { background: #555; }
+        table { width: 100%; background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-collapse: collapse; }
+        th { background: #c0392b; color: white; padding: 12px 15px; text-align: left; }
+        td { padding: 12px 15px; border-bottom: 1px solid #eee; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>🩸 Blood Bank Management System</h1>
+        <div>
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/appointments}">Appointments</a>
+            <a th:href="@{/logout}">Logout</a>
+        </div>
+    </div>
+    <div class="container">
+        <div class="header">
+            <h2>📅 Appointments</h2>
+            <a th:href="@{/appointments/add}" class="btn">+ Book Appointment</a>
+        </div>
+        <table>
+            <tr>
+                <th>Donor Name</th><th>Blood Group</th><th>Date</th><th>Time Slot</th><th>Status</th><th>Actions</th>
+            </tr>
+            <tr th:each="apt : ${appointments}">
+                <td th:text="${apt.donorName}"></td>
+                <td th:text="${apt.bloodGroup}"></td>
+                <td th:text="${apt.appointmentDate}"></td>
+                <td th:text="${apt.timeSlot}"></td>
+                <td th:text="${apt.status}"></td>
+                <td>
+                    <a th:href="@{/appointments/confirm/{id}(id=${apt.id})}" class="btn-sm confirm">Confirm</a>
+                    <a th:href="@{/appointments/cancel/{id}(id=${apt.id})}" class="btn-sm cancel">Cancel</a>
+                    <a th:href="@{/appointments/delete/{id}(id=${apt.id})}" class="btn-sm delete" onclick="return confirm('Delete?')">Delete</a>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

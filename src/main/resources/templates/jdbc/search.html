@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>JDBC Search - Blood Bank</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; }
+        .navbar { background: #c0392b; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar h1 { color: white; font-size: 20px; }
+        .navbar a { color: white; text-decoration: none; margin-left: 20px; }
+        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+        .search-box { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 25px; }
+        h2 { color: #c0392b; margin-bottom: 20px; }
+        .form-row { display: flex; gap: 15px; align-items: center; }
+        select { padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; }
+        .btn { background: #c0392b; color: white; padding: 10px 25px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; text-decoration: none; }
+        .btn-green { background: #27ae60; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; display: inline-block; margin-bottom: 20px; }
+        table { width: 100%; background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-collapse: collapse; }
+        th { background: #c0392b; color: white; padding: 12px 15px; text-align: left; }
+        td { padding: 12px 15px; border-bottom: 1px solid #eee; }
+        .badge { background: #27ae60; color: white; padding: 3px 10px; border-radius: 12px; font-size: 12px; }
+        .info { background: #eaf4fb; border-left: 4px solid #3498db; padding: 12px 15px; border-radius: 6px; margin-bottom: 20px; color: #2471a3; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>🩸 Blood Bank Management System</h1>
+        <div>
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/jdbc/urgent}">Urgent Request</a>
+            <a th:href="@{/logout}">Logout</a>
+        </div>
+    </div>
+    <div class="container">
+        <h2>🔍 JDBC Donor Search (PreparedStatement)</h2>
+        <div class="info">
+            This search uses <strong>JDBC PreparedStatement</strong> directly — not JPA/Hibernate.
+        </div>
+
+        <div class="search-box">
+            <form th:action="@{/jdbc/search/donors}" method="get">
+                <div class="form-row">
+                    <label><strong>Select Blood Group:</strong></label>
+                    <select name="bloodGroup">
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                    </select>
+                    <button type="submit" class="btn">Search</button>
+                </div>
+            </form>
+        </div>
+
+        <div th:if="${donors != null}">
+            <a th:href="@{/jdbc/urgent}" class="btn-green">+ Submit Urgent Request</a>
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Blood Group</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                </tr>
+                <tr th:each="donor : ${donors}">
+                    <td th:text="${donor.name}"></td>
+                    <td th:text="${donor.bloodGroup}"></td>
+                    <td th:text="${donor.phone}"></td>
+                    <td th:text="${donor.email}"></td>
+                    <td><span class="badge" th:text="${donor.status}"></span></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(donors)}">
+                    <td colspan="5" style="text-align:center; color:#999;">
+                        No donors found for blood group <span th:text="${bloodGroup}"></span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

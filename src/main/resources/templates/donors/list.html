@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Donors - Blood Bank</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; }
+        .navbar { background: #c0392b; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar h1 { color: white; font-size: 20px; }
+        .navbar a { color: white; text-decoration: none; margin-left: 20px; }
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .header h2 { color: #c0392b; }
+        .btn { background: #c0392b; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; }
+        .btn-sm { background: #c0392b; color: white; padding: 5px 12px; border-radius: 4px; text-decoration: none; font-size: 13px; margin-right: 5px; }
+        .btn-danger { background: #7f0000; }
+        table { width: 100%; background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-collapse: collapse; }
+        th { background: #c0392b; color: white; padding: 12px 15px; text-align: left; }
+        td { padding: 12px 15px; border-bottom: 1px solid #eee; }
+        tr:hover { background: #fef9f9; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>🩸 Blood Bank Management System</h1>
+        <div>
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/donors}">Donors</a>
+            <a th:href="@{/stock}">Blood Stock</a>
+            <a th:href="@{/requests}">Requests</a>
+            <a th:href="@{/appointments}">Appointments</a>
+            <a th:href="@{/logout}">Logout</a>
+        </div>
+    </div>
+    <div class="container">
+        <div class="header">
+            <h2>👥 Donor List</h2>
+            <a th:href="@{/donors/add}" class="btn">+ Add Donor</a>
+        </div>
+        <table>
+            <tr>
+                <th>Name</th><th>Blood Group</th><th>Phone</th><th>Email</th><th>Status</th><th>Actions</th>
+            </tr>
+            <tr th:each="donor : ${donors}">
+                <td th:text="${donor.name}"></td>
+                <td th:text="${donor.bloodGroup}"></td>
+                <td th:text="${donor.phone}"></td>
+                <td th:text="${donor.email}"></td>
+                <td th:text="${donor.status}"></td>
+                <td>
+                    <a th:href="@{/donors/edit/{id}(id=${donor.id})}" class="btn-sm">Edit</a>
+                    <a th:href="@{/donors/delete/{id}(id=${donor.id})}" class="btn-sm btn-danger" onclick="return confirm('Delete this donor?')">Delete</a>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>
